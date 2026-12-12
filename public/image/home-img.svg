@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" fill="none">
+  <rect width="560" height="440" rx="24" fill="#f0fdfa"/>
+  <circle cx="280" cy="220" r="175" fill="#ccfbf1" opacity="0.7"/>
+  <circle cx="430" cy="95" r="45" fill="#99f6e4" opacity="0.6"/>
+  <circle cx="115" cy="340" r="55" fill="#99f6e4" opacity="0.5"/>
+  <!-- Hospital Building -->
+  <rect x="130" y="120" width="210" height="230" rx="14" fill="#ffffff" stroke="#16a085" stroke-width="4"/>
+  <rect x="195" y="75" width="80" height="48" rx="8" fill="#16a085"/>
+  <rect x="230" y="84" width="10" height="30" rx="2" fill="#ffffff"/>
+  <rect x="220" y="94" width="30" height="10" rx="2" fill="#ffffff"/>
+  <!-- Windows -->
+  <rect x="155" y="150" width="36" height="30" rx="5" fill="#d1fae5" stroke="#16a085" stroke-width="2"/>
+  <rect x="217" y="150" width="36" height="30" rx="5" fill="#d1fae5" stroke="#16a085" stroke-width="2"/>
+  <rect x="279" y="150" width="36" height="30" rx="5" fill="#d1fae5" stroke="#16a085" stroke-width="2"/>
+  <rect x="155" y="200" width="36" height="30" rx="5" fill="#d1fae5" stroke="#16a085" stroke-width="2"/>
+  <rect x="217" y="200" width="36" height="30" rx="5" fill="#d1fae5" stroke="#16a085" stroke-width="2"/>
+  <rect x="279" y="200" width="36" height="30" rx="5" fill="#d1fae5" stroke="#16a085" stroke-width="2"/>
+  <!-- Door -->
+  <rect x="205" y="268" width="60" height="82" rx="6" fill="#16a085"/>
+  <line x1="235" y1="268" x2="235" y2="350" stroke="#ffffff" stroke-width="2"/>
+  <!-- Doctor Figure -->
+  <circle cx="405" cy="185" r="34" fill="#fde68a" stroke="#444" stroke-width="3"/>
+  <path d="M352 350 C352 270, 458 270, 458 350 Z" fill="#ffffff" stroke="#16a085" stroke-width="4"/>
+  <path d="M385 270 L405 315 L425 270" stroke="#16a085" stroke-width="4" fill="none"/>
+  <circle cx="405" cy="318" r="7" fill="#16a085"/>
+  <!-- Heartbeat Card -->
+  <rect x="48" y="195" width="128" height="68" rx="12" fill="#ffffff" stroke="#16a085" stroke-width="3"/>
+  <polyline points="62,232 82,232 90,218 98,246 108,210 118,242 126,232 160,232" stroke="#16a085" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ground -->
+  <line x1="40" y1="352" x2="520" y2="352" stroke="#16a085" stroke-width="4" stroke-linecap="round"/>
+</svg>

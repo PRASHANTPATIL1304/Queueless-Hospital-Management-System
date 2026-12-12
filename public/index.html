@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Med_Minus • QueueLess Hospital Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <!-- Top Navigation (Authenticated Portal) -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark navbar-clinical sticky-top d-none no-print">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+        <span class="brand-badge"><i class="bi bi-hospital"></i></span>
+        <span>Med_Minus • QueueLess HMS</span>
+      </a>
+      <div class="d-flex align-items-center gap-2 gap-md-3 ms-auto">
+        <span class="badge bg-light text-dark text-uppercase fw-semibold" id="navRoleBadge">ROLE</span>
+        <span class="text-white small d-none d-sm-inline" id="navUserName">User</span>
+
+        <!-- Firebase Notification Bell -->
+        <button class="btn btn-outline-light btn-sm position-relative" id="openNotifDrawerBtn" title="Firebase Notifications">
+          <i class="bi bi-bell-fill"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" id="notifBadgeCount">0</span>
+        </button>
+
+        <button class="btn btn-outline-light btn-sm" id="logoutBtn">
+          <i class="bi bi-box-arrow-right me-1"></i>Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3 no-print" id="toastContainer" style="z-index: 1090;"></div>
+
+  <!-- LANDING VIEW (Med_Minus Hospital Website UI + Right-Corner Navbar Login & Book Appointment Redirect) -->
+  <main id="authView" class="mm-landing">
+    <!-- Header Navbar -->
+    <header class="mm-header">
+      <a href="#home" class="mm-logo">
+        <i class="fas fa-heartbeat"></i> <strong>CareFlow</strong>
+      </a>
+
+      <div class="mm-nav-wrap">
+        <nav class="mm-navbar" id="mmNavbar">
+          <a href="#home">home</a>
+          <a href="#about">about</a>
+          <a href="#services">services</a>
+          <a href="#doctors">doctors</a>
+          <a href="#appointment">appointment</a>
+          <a href="#review">review</a>
+          <a href="#blogs">blogs</a>
+        </nav>
+
+        <!-- Right-Corner Navbar Login Button -->
+        <button type="button" class="mm-login-btn" id="navOpenLoginBtn">
+          <i class="fas fa-sign-in-alt me-1"></i>Login
+        </button>
+        <button type="button" id="mmMenuBtn" class="fas fa-bars" aria-label="Toggle Menu"></button>
+      </div>
+    </header>
+
+    <!-- Home Hero Section -->
+    <section class="mm-section mm-home" id="home">
+      <div class="mm-image">
+        <img src="/image/home-img.svg" alt="QueueLess Hospital Illustration" />
+      </div>
+
+      <div class="mm-content">
+        <h3>we take care of your healthy life</h3>
+        <p>
+          A person who has good physical health is likely to have bodily functions and processes working at their peak.
+          Book online tokens, track live virtual queues, and receive instant Firebase consultation alerts.
+        </p>
+        <button type="button" class="mm-btn" id="heroBookApptBtn">
+          book appointment <span class="fas fa-chevron-right"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Icons Stats Section -->
+    <section class="mm-section mm-section-alt">
+      <div class="mm-icons-container">
+        <div class="mm-icon-card">
+          <i class="fas fa-user-md"></i>
+          <h3 id="statDoctorsCount">150+</h3>
+          <p>doctors at work</p>
+        </div>
+
+        <div class="mm-icon-card">
+          <i class="fas fa-users"></i>
+          <h3 id="statPatientsCount">1030+</h3>
+          <p>satisfied patients</p>
+        </div>
+
+        <div class="mm-icon-card">
+          <i class="fas fa-procedures"></i>
+          <h3>490+</h3>
+          <p>bed facility</p>
+        </div>
+
+        <div class="mm-icon-card">
+          <i class="fas fa-hospital"></i>
+          <h3 id="statDeptsCount">70+</h3>
+          <p>available departments</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="mm-section" id="about">
+      <h1 class="mm-heading"><span>about</span> us</h1>
+      <div class="mm-about-row">
+        <div class="mm-image">
+          <img src="/image/about-img.svg" alt="About QueueLess Hospital" />
+        </div>
+        <div class="mm-content">
+          <h3>take the world's best quality treatment</h3>
+          <p>
+            We are dedicated to delivering the world’s best quality treatment through innovation and excellence.
+            Our Queueless Hospital Management System is designed to simplify and streamline healthcare operations,
+            ensuring a seamless experience for patients, doctors, and administrators.
+          </p>
+          <p>
+            From automated token generation and 12-hour color-coded slot suitability to emergency priority triage,
+            digital prescriptions, and Firebase Cloud Messaging reminders, every aspect of hospital care is optimized.
+          </p>
+          <button type="button" class="mm-btn open-patient-auth-btn">
+            learn more &amp; register <span class="fas fa-chevron-right"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="mm-section mm-section-alt" id="services">
+      <h1 class="mm-heading">our <span>services</span></h1>
+      <div class="mm-box-grid">
+        <div class="mm-service-box">
+          <i class="fas fa-notes-medical"></i>
+          <h3>Free Checkups</h3>
+          <p>Avail our <b>Free Health Checkups</b> and virtual OPD token booking for early detection and better health.</p>
+          <button type="button" class="mm-btn open-patient-auth-btn">
+            book now <span class="fas fa-chevron-right"></span>
+          </button>
+        </div>
+
+        <div class="mm-service-box">
+          <i class="fas fa-ambulance"></i>
+          <h3>24/7 Ambulance</h3>
+          <p>Our <b>24/7 Ambulance &amp; Emergency Priority</b> ensures rapid triage and immediate queue prioritization.</p>
+          <button type="button" class="mm-btn open-patient-auth-btn">
+            learn more <span class="fas fa-chevron-right"></span>
+          </button>
+        </div>
+
+        <div class="mm-service-box">
+          <i class="fas fa-user-md"></i>
+          <h3>Expert Doctors</h3>
+          <p>Our team of <b>Expert Doctors</b> across Cardiology, Medicine, Orthopedics, and Pediatrics delivers precision care.</p>
+          <a href="#doctors" class="mm-btn">
+            view doctors <span class="fas fa-chevron-right"></span>
+          </a>
+        </div>
+
+        <div class="mm-service-box">
+          <i class="fas fa-pills"></i>
+          <h3>Digital Prescriptions</h3>
+          <p>Receive clear <b>Medicines schedules</b> with exact From–To dates, dosage, and follow-up visit notifications.</p>
+          <button type="button" class="mm-btn open-patient-auth-btn">
+            patient portal <span class="fas fa-chevron-right"></span>
+          </button>
+        </div>
+
+        <div class="mm-service-box">
+          <i class="fas fa-procedures"></i>
+          <h3>Bed &amp; OPD Facility</h3>
+          <p>Comfortable <b>OPD &amp; Bed Facilities</b> paired with dynamic waiting-time estimates so you arrive right on time.</p>
+          <button type="button" class="mm-btn open-patient-auth-btn">
+            learn more <span class="fas fa-chevron-right"></span>
+          </button>
+        </div>
+
+        <div class="mm-service-box">
+          <i class="fas fa-heartbeat"></i>
+          <h3>Total Care</h3>
+          <p>We provide <b>Total Care</b>, from smart appointment booking and live queue tracking to treatment and recovery.</p>
+          <button type="button" class="mm-btn open-patient-auth-btn">
+            get started <span class="fas fa-chevron-right"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctors Section (Populated with Real Hospital Doctors + Demo Portraits) -->
+    <section class="mm-section" id="doctors">
+      <h1 class="mm-heading">our <span>doctors</span></h1>
+      <div class="mm-box-grid" id="landingDoctorsGrid">
+        <!-- Fallback / Initial Demo Doctors -->
+        <div class="mm-doctor-box">
+          <img src="/image/doc-1.jpg" alt="Dr. Sneha Kulkarni" />
+          <h3>Dr. Sneha Kulkarni</h3>
+          <span>SENIOR CARDIOLOGIST • OPD-201</span>
+          <div class="mm-share">
+            <a href="#appointment" class="fab fa-facebook-f"></a>
+            <a href="#appointment" class="fab fa-twitter"></a>
+            <a href="#appointment" class="fab fa-instagram"></a>
+            <a href="#appointment" class="fab fa-linkedin"></a>
+          </div>
+          <button type="button" class="mm-btn open-patient-auth-btn mt-3">
+            book appointment <span class="fas fa-chevron-right"></span>
+          </button>
+        </div>
+        <div class="mm-doctor-box">
+          <img src="/image/doc-2.jpg" alt="Dr. Rajesh Deshmukh" />
+          <h3>Dr. Rajesh Deshmukh</h3>
+          <span>CONSULTANT PHYSICIAN • OPD-102</span>
+          <div class="mm-share">
+            <a href="#appointment" class="fab fa-facebook-f"></a>
+            <a href="#appointment" class="fab fa-twitter"></a>
+            <a href="#appointment" class="fab fa-instagram"></a>
+            <a href="#appointment" class="fab fa-linkedin"></a>
+          </div>
+          <button type="button" class="mm-btn open-patient-auth-btn mt-3">
+            book appointment <span class="fas fa-chevron-right"></span>
+          </button>
+        </div>
+        <div class="mm-doctor-box">
+          <img src="/image/doc-3.jpg" alt="Dr. Ananya Joshi" />
+          <h3>Dr. Ananya Joshi</h3>
+          <span>ORTHOPEDIC SURGEON • OPD-105</span>
+          <div class="mm-share">
+            <a href="#appointment" class="fab fa-facebook-f"></a>
+            <a href="#appointment" class="fab fa-twitter"></a>
+            <a href="#appointment" class="fab fa-instagram"></a>
+            <a href="#appointment" class="fab fa-linkedin"></a>
+          </div>
+          <button type="button" class="mm-btn open-patient-auth-btn mt-3">
+            book appointment <span class="fas fa-chevron-right"></span>
+          </button>
+        </div>
+        <div class="mm-doctor-box">
+          <img src="/image/doc-4.jpg" alt="Dr. Vikram Mehta" />
+          <h3>Dr. Vikram Mehta</h3>
+          <span>PEDIATRICIAN • OPD-108</span>
+          <div class="mm-share">
+            <a href="#appointment" class="fab fa-facebook-f"></a>
+            <a href="#appointment" class="fab fa-twitter"></a>
+            <a href="#appointment" class="fab fa-instagram"></a>
+            <a href="#appointment" class="fab fa-linkedin"></a>
+          </div>
+          <button type="button" class="mm-btn open-patient-auth-btn mt-3">
+            book appointment <span class="fas fa-chevron-right"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appointment Section (Redirects to Patient Login & Registration) -->
+    <section class="mm-section mm-section-alt" id="appointment">
+      <h1 class="mm-heading"><span>book</span> appointment</h1>
+      <div class="mm-about-row">
+        <div class="mm-image">
+          <img src="/image/home-img.svg" alt="Book Virtual Queue Appointment" />
+        </div>
+        <div class="mm-content bg-white p-4 p-md-5 rounded-3" style="border: 2px solid #16a085; box-shadow: 0.45rem 0.45rem 0 rgba(22, 160, 133, 0.2);">
+          <h3>Zero Physical Queues. Instant Digital Token.</h3>
+          <p>
+            Choose your specialist doctor with photo &amp; live queue count, pick a 12-hour color-coded slot based on
+            patient crowd, and track your turn in real time with Firebase push alerts.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="mm-btn open-patient-auth-btn">
+              patient login &amp; book <span class="fas fa-chevron-right"></span>
+            </button>
+            <button type="button" class="mm-btn open-patient-register-btn">
+              new patient register <span class="fas fa-user-plus"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client's Review Section -->
+    <section class="mm-section" id="review">
+      <h1 class="mm-heading">client's <span>review</span></h1>
+      <div class="mm-box-grid">
+        <div class="mm-review-box">
+          <img src="/image/pic-1.svg" alt="Sanjana R" />
+          <h3>Sanjana R</h3>
+          <div class="mm-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <p class="mm-text">
+            I had an amazing experience at the hospital. The virtual queue alert notified me 15 minutes before my turn so I didn't have to wait in a crowded lobby.
+          </p>
+        </div>
+
+        <div class="mm-review-box">
+          <img src="/image/pic-2.svg" alt="Manish S." />
+          <h3>Manish S.</h3>
+          <div class="mm-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <p class="mm-text">
+            The hospital management system was seamless and efficient. Color-coded 12-hour slots made choosing the least busy time effortless.
+          </p>
+        </div>
+
+        <div class="mm-review-box">
+          <img src="/image/pic-3.svg" alt="Priya T." />
+          <h3>Priya T.</h3>
+          <div class="mm-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <p class="mm-text">
+            Receiving my digital prescription with exact medicine dates and next consultation reminder right on my dashboard made follow-up care super easy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blogs Section -->
+    <section class="mm-section mm-section-alt" id="blogs">
+      <h1 class="mm-heading">our <span>blogs</span></h1>
+      <div class="mm-box-grid">
+        <div class="mm-blog-box">
+          <div class="mm-blog-img"><img src="/image/blog-1.svg" alt="Cardiac Care" /></div>
+          <div class="mm-blog-icon">
+            <a href="#blogs"><i class="fas fa-calendar"></i> 10 November, 2026</a>
+            <a href="#doctors"><i class="fas fa-user"></i> Dr. Sneha Kulkarni</a>
+          </div>
+          <h3>How to Choose the Best Cardiac Care</h3>
+          <p>Key preventive screenings and heart-healthy habits for every age group.</p>
+          <button type="button" class="mm-btn open-patient-auth-btn">learn more <span class="fas fa-chevron-right"></span></button>
+        </div>
+
+        <div class="mm-blog-box">
+          <div class="mm-blog-img"><img src="/image/blog-2.svg" alt="Home Remedies" /></div>
+          <div class="mm-blog-icon">
+            <a href="#blogs"><i class="fas fa-calendar"></i> 18 November, 2026</a>
+            <a href="#doctors"><i class="fas fa-user"></i> Dr. Rajesh Deshmukh</a>
+          </div>
+          <h3>Simple Home Care For Seasonal Fever</h3>
+          <p>When to rest at home and when to book an OPD consultation promptly.</p>
+          <button type="button" class="mm-btn open-patient-auth-btn">learn more <span class="fas fa-chevron-right"></span></button>
+        </div>
+
+        <div class="mm-blog-box">
+          <div class="mm-blog-img"><img src="/image/blog-3.svg" alt="Hydration" /></div>
+          <div class="mm-blog-icon">
+            <a href="#blogs"><i class="fas fa-calendar"></i> 22 November, 2026</a>
+            <a href="#doctors"><i class="fas fa-user"></i> Dr. Ananya Joshi</a>
+          </div>
+          <h3>Importance of Staying Hydrated</h3>
+          <p>How daily hydration supports joint health, energy, and immunity.</p>
+          <button type="button" class="mm-btn open-patient-auth-btn">learn more <span class="fas fa-chevron-right"></span></button>
+        </div>
+
+        <div class="mm-blog-box">
+          <div class="mm-blog-img"><img src="/image/blog-4.svg" alt="Exercise" /></div>
+          <div class="mm-blog-icon">
+            <a href="#blogs"><i class="fas fa-calendar"></i> 28 November, 2026</a>
+            <a href="#doctors"><i class="fas fa-user"></i> Dr. Vikram Mehta</a>
+          </div>
+          <h3>Exercise: Boost Your Health</h3>
+          <p>Simple 30-minute daily movement routines for physical and mental wellness.</p>
+          <button type="button" class="mm-btn open-patient-auth-btn">learn more <span class="fas fa-chevron-right"></span></button>
+        </div>
+
+        <div class="mm-blog-box">
+          <div class="mm-blog-img"><img src="/image/blog-5.svg" alt="Healthy Diet" /></div>
+          <div class="mm-blog-icon">
+            <a href="#blogs"><i class="fas fa-calendar"></i> 04 December, 2026</a>
+            <a href="#doctors"><i class="fas fa-user"></i> Dr. Sneha Kulkarni</a>
+          </div>
+          <h3>Avoid Junk Food: Tips For Better Eating</h3>
+          <p>Practical nutrition swaps to lower blood pressure and improve vitality.</p>
+          <button type="button" class="mm-btn open-patient-auth-btn">learn more <span class="fas fa-chevron-right"></span></button>
+        </div>
+
+        <div class="mm-blog-box">
+          <div class="mm-blog-img"><img src="/image/blog-6.svg" alt="When to Consult" /></div>
+          <div class="mm-blog-icon">
+            <a href="#blogs"><i class="fas fa-calendar"></i> 10 December, 2026</a>
+            <a href="#doctors"><i class="fas fa-user"></i> Dr. Rajesh Deshmukh</a>
+          </div>
+          <h3>When To Consult A Doctor</h3>
+          <p>Recognizing early symptoms and using virtual queues to avoid waiting.</p>
+          <button type="button" class="mm-btn open-patient-auth-btn">learn more <span class="fas fa-chevron-right"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="mm-section">
+      <div class="mm-footer-grid">
+        <div>
+          <h3>quick links</h3>
+          <a href="#home"><i class="fas fa-chevron-right"></i> home</a>
+          <a href="#about"><i class="fas fa-chevron-right"></i> about</a>
+          <a href="#services"><i class="fas fa-chevron-right"></i> services</a>
+          <a href="#doctors"><i class="fas fa-chevron-right"></i> doctors</a>
+          <a href="#appointment"><i class="fas fa-chevron-right"></i> appointment</a>
+          <a href="#review"><i class="fas fa-chevron-right"></i> review</a>
+          <a href="#blogs"><i class="fas fa-chevron-right"></i> blogs</a>
+        </div>
+
+        <div>
+          <h3>our services</h3>
+          <a href="#services"><i class="fas fa-chevron-right"></i> cardiology</a>
+          <a href="#services"><i class="fas fa-chevron-right"></i> general medicine</a>
+          <a href="#services"><i class="fas fa-chevron-right"></i> orthopedics</a>
+          <a href="#services"><i class="fas fa-chevron-right"></i> pediatrics</a>
+          <a href="#services"><i class="fas fa-chevron-right"></i> ambulance service</a>
+        </div>
+
+        <div>
+          <h3>appointment info</h3>
+          <a href="#appointment"><i class="fas fa-phone"></i> +91 98220 00001</a>
+          <a href="#appointment"><i class="fas fa-phone"></i> +91 98220 01001</a>
+          <a href="#appointment"><i class="fas fa-envelope"></i> care@queueless.hospital</a>
+          <a href="#appointment"><i class="fas fa-map-marker-alt"></i> MES IMCC, Pune, India</a>
+        </div>
+
+        <div>
+          <h3>follow us</h3>
+          <a href="#home"><i class="fab fa-twitter"></i> twitter</a>
+          <a href="#home"><i class="fab fa-instagram"></i> instagram</a>
+          <a href="#home"><i class="fab fa-linkedin"></i> linkedin</a>
+          <a href="#home"><i class="fab fa-facebook-f"></i> facebook</a>
+        </div>
+      </div>
+
+      <div class="mm-credit">
+        <span>Med_Minus • QueueLess HMS</span> | MES IMCC Group 97 | all rights reserved
+      </div>
+    </footer>
+  </main>
+
+  <!-- AUTHENTICATION MODAL (Opened by Right-Corner Navbar Login or Book Appointment CTA) -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header text-white" style="background: #16a085;">
+          <h5 class="modal-title fw-bold">
+            <i class="fas fa-heartbeat me-2"></i>Med_Minus • QueueLess HMS Portal Login
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <ul class="nav nav-pills mb-4 flex-wrap gap-1" id="authTabs">
+            <li class="nav-item">
+              <button class="nav-link active" id="patientAuthTabBtn" data-bs-toggle="pill" data-bs-target="#patientLoginPane" type="button">
+                <i class="bi bi-person me-1"></i>Patient Login &amp; Register
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" id="doctorAuthTabBtn" data-bs-toggle="pill" data-bs-target="#doctorLoginPane" type="button">
+                <i class="bi bi-clipboard2-pulse me-1"></i>Doctor Login
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" id="adminAuthTabBtn" data-bs-toggle="pill" data-bs-target="#adminOtpPane" type="button">
+                <i class="bi bi-shield-lock me-1"></i>Admin
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Patient Login + Inline Registration Window -->
+            <div class="tab-pane fade show active" id="patientLoginPane">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="btn-group btn-group-sm" role="group">
+                  <button type="button" class="btn btn-primary" id="showPatientLoginSubBtn">Patient Sign In</button>
+                  <button type="button" class="btn btn-outline-primary" id="showPatientRegisterSubBtn">New Patient Registration</button>
+                </div>
+              </div>
+
+              <!-- Sub-view 1: Patient Login -->
+              <div id="patientLoginSubView">
+                <h5 class="fw-bold mb-1">Patient Sign In</h5>
+                <p class="text-muted small mb-3">Sign in with your registered patient email and personal password.</p>
+                <form id="patientLoginForm">
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">Patient Email</label>
+                    <input type="email" class="form-control" id="patientLoginEmail" required placeholder="patient@example.com" />
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label fw-semibold">Password</label>
+                    <input type="password" class="form-control" id="patientLoginPassword" required placeholder="Enter your password" />
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" id="inlineGotoRegisterBtn">
+                      New patient? Register here
+                    </button>
+                    <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" id="openForgotPassBtn">
+                      Forgot Password?
+                    </button>
+                  </div>
+                  <div class="alert alert-danger d-none py-2 small" id="patientLoginError"></div>
+                  <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mb-2">
+                    <i class="bi bi-box-arrow-in-right me-1"></i>Sign In as Patient
+                  </button>
+                </form>
+              </div>
+
+              <!-- Sub-view 2: Patient Registration (Right inside Patient Login Window) -->
+              <div id="patientRegisterSubView" class="d-none">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h5 class="fw-bold mb-0">New Patient Registration</h5>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" id="inlineBackToLoginBtn">
+                    Already registered? Sign In
+                  </button>
+                </div>
+                <form id="registerForm">
+                  <div class="row g-2">
+                    <div class="col-md-6 mb-2">
+                      <label class="form-label small fw-semibold">Full Name *</label>
+                      <input type="text" class="form-control form-control-sm" id="regName" required />
+                    </div>
+                    <div class="col-md-6 mb-2">
+                      <label class="form-label small fw-semibold">Phone</label>
+                      <input type="text" class="form-control form-control-sm" id="regPhone" placeholder="10-digit mobile" />
+                    </div>
+                    <div class="col-md-6 mb-2">
+                      <label class="form-label small fw-semibold">Email *</label>
+                      <input type="email" class="form-control form-control-sm" id="regEmail" required />
+                    </div>
+                    <div class="col-md-6 mb-2">
+                      <label class="form-label small fw-semibold">Password (min 6) *</label>
+                      <input type="password" class="form-control form-control-sm" id="regPassword" minlength="6" required />
+                    </div>
+                    <div class="col-md-4 mb-2">
+                      <label class="form-label small fw-semibold">Age</label>
+                      <input type="number" class="form-control form-control-sm" id="regAge" min="0" max="120" />
+                    </div>
+                    <div class="col-md-4 mb-2">
+                      <label class="form-label small fw-semibold">Gender</label>
+                      <select class="form-select form-select-sm" id="regGender">
+                        <option value="">Select</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                      <label class="form-label small fw-semibold">Blood Group</label>
+                      <select class="form-select form-select-sm" id="regBlood">
+                        <option value="">Select</option>
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>O+</option><option>O-</option>
+                        <option>AB+</option><option>AB-</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                      <label class="form-label small fw-semibold">Emergency Contact</label>
+                      <input type="text" class="form-control form-control-sm" id="regEmergencyContact" />
+                    </div>
+                    <div class="col-md-6 mb-2">
+                      <label class="form-label small fw-semibold">Address</label>
+                      <input type="text" class="form-control form-control-sm" id="regAddress" />
+                    </div>
+                    <div class="col-12 mb-3">
+                      <label class="form-label small fw-semibold">Medical Notes / Allergies</label>
+                      <input type="text" class="form-control form-control-sm" id="regNotes" />
+                    </div>
+                  </div>
+                  <div class="alert alert-danger d-none py-2 small" id="registerError"></div>
+                  <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
+                    <i class="bi bi-person-plus me-1"></i>Create Patient Account
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Doctor Login (Password OR Authenticator App) -->
+            <div class="tab-pane fade" id="doctorLoginPane">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="btn-group btn-group-sm" role="group">
+                  <button type="button" class="btn btn-dark" id="showDocPassModeBtn">Password Login</button>
+                  <button type="button" class="btn btn-outline-dark" id="showDocAuthModeBtn">Authenticator App (6-Digit)</button>
+                </div>
+              </div>
+
+              <!-- Doctor Password Mode -->
+              <div id="doctorPassSubView">
+                <h5 class="fw-bold mb-1">Doctor Sign In (Password)</h5>
+                <p class="text-muted small mb-3">
+                  Sign in with your doctor email and password. Session stays active until you click <strong>Logout</strong>.
+                </p>
+                <form id="doctorLoginForm">
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">Doctor Email</label>
+                    <input type="email" class="form-control" id="doctorLoginEmail" required placeholder="doctor@queueless.hospital" />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">Doctor Password</label>
+                    <input type="password" class="form-control" id="doctorLoginPassword" required placeholder="Enter doctor password" />
+                  </div>
+                  <div class="alert alert-danger d-none py-2 small" id="doctorLoginError"></div>
+                  <button type="submit" class="btn btn-dark w-100 py-2 fw-semibold">
+                    <i class="bi bi-clipboard2-pulse me-1"></i>Sign In as Doctor
+                  </button>
+                </form>
+              </div>
+
+              <!-- Doctor Authenticator App Mode -->
+              <div id="doctorAuthSubView" class="d-none">
+                <h5 class="fw-bold mb-1"><i class="bi bi-phone-vibrate me-1 text-primary"></i>Doctor Authenticator App Login</h5>
+                <p class="text-muted small mb-3">
+                  Authenticate using your 6-digit TOTP code from Google or Microsoft Authenticator.
+                </p>
+                <form id="doctorFetchAuthSetupForm" class="mb-3">
+                  <label class="form-label fw-semibold small">Doctor Email</label>
+                  <div class="input-group">
+                    <input type="email" class="form-control" id="doctorAuthEmail" required placeholder="doctor@queueless.hospital" />
+                    <button class="btn btn-outline-primary fw-semibold" type="submit">Pair / Show QR</button>
+                  </div>
+                </form>
+                <div id="doctorAuthSetupBox" class="border rounded-3 p-3 bg-light d-none mb-3 small"></div>
+                <form id="doctorVerifyAuthForm">
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">6-Digit Authenticator App Code</label>
+                    <input type="text" class="form-control form-control-lg text-center fw-bold" id="doctorAuthOtp" maxlength="6" required placeholder="000000" />
+                  </div>
+                  <div class="alert alert-danger d-none py-2 small" id="doctorAuthError"></div>
+                  <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                    <i class="bi bi-shield-check me-1"></i>Verify Authenticator &amp; Sign In
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Admin Login (Password OR Authenticator App — like Doctor Login) -->
+            <div class="tab-pane fade" id="adminOtpPane">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="btn-group btn-group-sm" role="group">
+                  <button type="button" class="btn btn-dark" id="showAdminPassModeBtn">Password Login</button>
+                  <button type="button" class="btn btn-outline-dark" id="showAdminAuthModeBtn">Authenticator App (6-Digit)</button>
+                </div>
+              </div>
+
+              <!-- Admin Password Mode -->
+              <div id="adminPassSubView">
+                <h5 class="fw-bold mb-1">Admin Sign In (Password)</h5>
+                <p class="text-muted small mb-3">
+                  Sign in with your Administrator email and password.
+                </p>
+                <form id="adminPasswordLoginForm">
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">Admin Email</label>
+                    <input type="email" class="form-control" id="adminLoginEmail" required placeholder="admin@queueless.hospital" />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">Admin Password</label>
+                    <input type="password" class="form-control" id="adminLoginPassword" required placeholder="Enter admin password" />
+                  </div>
+                  <div class="alert alert-danger d-none py-2 small" id="adminPassLoginError"></div>
+                  <button type="submit" class="btn btn-dark w-100 py-2 fw-semibold">
+                    <i class="bi bi-shield-lock me-1"></i>Sign In as Admin
+                  </button>
+                </form>
+              </div>
+
+              <!-- Admin Authenticator App & OTP Mode -->
+              <div id="adminAuthSubView" class="d-none">
+                <h5 class="fw-bold mb-1"><i class="bi bi-fire text-warning me-1"></i>Admin Authenticator App Login</h5>
+                <p class="text-muted small mb-3">
+                  Authenticate using your 6-digit TOTP code from Google/Microsoft Authenticator or OTP.
+                </p>
+                <form id="adminSendOtpForm" class="mb-3">
+                  <label class="form-label fw-semibold small">Admin Email or Registered Phone</label>
+                  <div class="input-group">
+                    <input type="text" class="form-control" id="adminOtpIdentifier" required placeholder="itsparsupatil444@gmail.com" />
+                    <button class="btn btn-outline-primary fw-semibold" type="submit" id="sendAdminOtpBtn">
+                      Pair / Send OTP
+                    </button>
+                  </div>
+                </form>
+
+                <div id="adminOtpInfoBox" class="alert alert-info d-none small py-2"></div>
+                <div id="adminAuthenticatorSetupBox" class="border rounded-3 p-3 bg-light d-none mb-3 small"></div>
+
+                <form id="adminVerifyOtpForm">
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">6-Digit Authenticator App or OTP Code</label>
+                    <input type="text" class="form-control form-control-lg text-center fw-bold letter-spacing" id="adminOtpCode" maxlength="6" required placeholder="000000" />
+                  </div>
+                  <div class="alert alert-danger d-none py-2 small" id="adminOtpError"></div>
+                  <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                    <i class="bi bi-shield-check me-1"></i>Verify Authenticator &amp; Sign In
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- APP SHELL -->
+  <div id="appShell" class="container-fluid px-3 px-lg-4 py-4 d-none">
+    <!-- ==================== PATIENT PORTAL ==================== -->
+    <section id="patientPortal" class="d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+          <h3 class="fw-bold mb-0">Patient Portal</h3>
+          <div class="text-muted small"><span class="live-dot me-1"></span>Real-time queue updates, 12-hr slot selector &amp; Firebase reminders</div>
+        </div>
+        <ul class="nav nav-pills" id="patientNavTabs">
+          <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#patientQueueTab">
+              <i class="bi bi-ticket-detailed me-1"></i>My Queue &amp; Appointments
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#patientBookTab">
+              <i class="bi bi-calendar-plus me-1"></i>Book Appointment
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#patientPrescriptionsTab">
+              <i class="bi bi-file-earmark-medical me-1"></i>Prescriptions &amp; Follow-Ups
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#patientProfileTab">
+              <i class="bi bi-person-circle me-1"></i>My Profile
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-content">
+        <!-- Patient Live Queue & Appointments -->
+        <div class="tab-pane fade show active" id="patientQueueTab">
+          <div id="patientActiveCards" class="row g-3 mb-4"></div>
+
+          <div class="card-elevated p-3 p-md-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">All Appointments &amp; History</h5>
+              <button class="btn btn-sm btn-outline-secondary" id="refreshPatientApptsBtn">
+                <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Token</th>
+                    <th>Doctor &amp; Dept</th>
+                    <th>Date &amp; Slot (12h)</th>
+                    <th>Queue Pos</th>
+                    <th>Est. Wait</th>
+                    <th>Status</th>
+                    <th class="text-end">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="patientHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book Appointment (12-hr slots with 3 crowd colors) -->
+        <div class="tab-pane fade" id="patientBookTab">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="card-elevated p-3 p-md-4">
+                <h5 class="fw-bold mb-3">1. Select Department &amp; Doctor</h5>
+                <div class="row g-2 mb-3">
+                  <div class="col-md-5">
+                    <select class="form-select" id="bookDeptFilter">
+                      <option value="">All Departments</option>
+                    </select>
+                  </div>
+                  <div class="col-md-7">
+                    <input type="text" class="form-control" id="bookDocSearch" placeholder="Search doctor or specialization..." />
+                  </div>
+                </div>
+                <div id="doctorsListContainer" class="row g-3"></div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="card-elevated p-3 p-md-4">
+                <h5 class="fw-bold mb-3">2. Choose Date &amp; 12-Hour Time Slot</h5>
+                <div id="selectedDoctorBanner" class="alert alert-secondary small">
+                  Select a doctor on the left to view live 12-hour slot availability.
+                </div>
+
+                <!-- 3-Color Crowd Suitability Legend -->
+                <div class="d-flex flex-wrap gap-3 align-items-center small mb-3 p-2 rounded bg-light border">
+                  <span class="fw-semibold">Slot Suitability (Patients in Hour):</span>
+                  <span><span class="slot-legend-dot" style="background:#10b981;"></span> Low (0-1)</span>
+                  <span><span class="slot-legend-dot" style="background:#f59e0b;"></span> Moderate (2)</span>
+                  <span><span class="slot-legend-dot" style="background:#ef4444;"></span> High (3+)</span>
+                </div>
+
+                <form id="bookAppointmentForm">
+                  <input type="hidden" id="bookDoctorId" />
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">Appointment Date</label>
+                    <input type="date" class="form-control" id="bookDate" required />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">Available Slots (12-Hour Format)</label>
+                    <div id="slotsContainer" class="d-flex flex-wrap gap-2"></div>
+                    <input type="hidden" id="bookSelectedSlot" required />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">Symptoms / Reason for Visit</label>
+                    <textarea class="form-control" id="bookSymptoms" rows="2" placeholder="Describe symptoms briefly..."></textarea>
+                  </div>
+                  <div class="alert alert-danger d-none py-2 small" id="bookingError"></div>
+                  <button type="submit" class="btn btn-primary w-100 fw-semibold" id="confirmBookingBtn" disabled>
+                    <i class="bi bi-check2-circle me-1"></i>Confirm Booking &amp; Get Token
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient Prescriptions & Next Consultation Dates -->
+        <div class="tab-pane fade" id="patientPrescriptionsTab">
+          <div id="patientPrescriptionsContainer" class="row g-3"></div>
+        </div>
+
+        <!-- Patient Profile -->
+        <div class="tab-pane fade" id="patientProfileTab">
+          <div class="card-elevated p-4" style="max-width: 720px;">
+            <h5 class="fw-bold mb-3">Personal &amp; Medical Profile</h5>
+            <form id="patientProfileForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Full Name</label>
+                  <input type="text" class="form-control" id="profName" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Phone</label>
+                  <input type="text" class="form-control" id="profPhone" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-semibold">Age</label>
+                  <input type="number" class="form-control" id="profAge" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-semibold">Gender</label>
+                  <select class="form-select" id="profGender">
+                    <option value="">Select</option>
+                    <option>Male</option><option>Female</option><option>Other</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small fw-semibold">Blood Group</label>
+                  <input type="text" class="form-control" id="profBlood" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Emergency Contact</label>
+                  <input type="text" class="form-control" id="profEmergencyContact" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Address</label>
+                  <input type="text" class="form-control" id="profAddress" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-semibold">Medical Notes / Allergies</label>
+                  <textarea class="form-control" id="profNotes" rows="2"></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary mt-3 fw-semibold">Save Profile</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DOCTOR PORTAL ==================== -->
+    <section id="doctorPortal" class="d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+          <h3 class="fw-bold mb-0">Doctor Consultation Dashboard</h3>
+          <div class="text-muted small" id="doctorSubHeader">Manage daily queue, prescriptions, emergencies &amp; schedule</div>
+        </div>
+        <ul class="nav nav-pills" id="doctorNavTabs">
+          <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#doctorQueueTab">
+              <i class="bi bi-people me-1"></i>Live Queue
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#doctorEmergencyTab">
+              <i class="bi bi-exclamation-triangle me-1"></i>Emergency Priority
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#doctorScheduleTab">
+              <i class="bi bi-clock-history me-1"></i>My Schedule
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-content">
+        <!-- Doctor Live Queue -->
+        <div class="tab-pane fade show active" id="doctorQueueTab">
+          <div class="row g-3 mb-3" id="doctorKpiRow"></div>
+
+          <div class="card-elevated p-3 p-md-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+              <div class="d-flex align-items-center gap-2">
+                <h5 class="fw-bold mb-0">Patient Queue</h5>
+                <input type="date" class="form-control form-control-sm" id="doctorQueueDate" style="width: 155px;" />
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-primary fw-semibold" id="callNextBtn">
+                  <i class="bi bi-megaphone me-1"></i>Call Next Patient
+                </button>
+                <button class="btn btn-outline-secondary" id="refreshDoctorQueueBtn">
+                  <i class="bi bi-arrow-clockwise"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Pos</th>
+                    <th>Token</th>
+                    <th>Patient</th>
+                    <th>Slot (12h) / ETA</th>
+                    <th>Symptoms / Notes</th>
+                    <th>Status</th>
+                    <th class="text-end">Consultation &amp; Prescription Controls</th>
+                  </tr>
+                </thead>
+                <tbody id="doctorQueueBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Register Emergency -->
+        <div class="tab-pane fade" id="doctorEmergencyTab">
+          <div class="card-elevated p-4" style="max-width: 680px;">
+            <h5 class="fw-bold mb-3 text-danger"><i class="bi bi-heart-pulse-fill me-2"></i>Prioritize Emergency Case</h5>
+            <p class="text-muted small">
+              Emergency patients automatically jump ahead of normal waiting patients based on clinical priority,
+              and affected waiting patients receive a Firebase queue update notification.
+            </p>
+            <form id="doctorEmergencyForm">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Select Registered Patient (Optional for Walk-In)</label>
+                <select class="form-select" id="docEmgPatientId">
+                  <option value="">-- Walk-in Emergency Patient --</option>
+                </select>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Walk-in Patient Name</label>
+                  <input type="text" class="form-control" id="docEmgWalkinName" placeholder="Full Name" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Contact Phone</label>
+                  <input type="text" class="form-control" id="docEmgWalkinPhone" placeholder="Mobile Number" />
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Clinical Priority Level *</label>
+                <select class="form-select" id="docEmgPriority" required>
+                  <option value="1">Level 1 - Critical (Immediate)</option>
+                  <option value="2">Level 2 - Urgent</option>
+                  <option value="3">Level 3 - High Priority</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Clinical Assessment / Emergency Notes *</label>
+                <textarea class="form-control" id="docEmgNotes" rows="2" required placeholder="e.g., Acute chest pain, trauma, high fever..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-danger fw-semibold">
+                <i class="bi bi-lightning-charge-fill me-1"></i>Register Emergency &amp; Reprioritize Queue
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Doctor Schedule -->
+        <div class="tab-pane fade" id="doctorScheduleTab">
+          <div class="card-elevated p-4" style="max-width: 640px;">
+            <h5 class="fw-bold mb-3">Consultation Schedule &amp; Availability</h5>
+            <form id="doctorScheduleForm">
+              <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="schedAvailable" />
+                <label class="form-check-label fw-semibold" for="schedAvailable">Accepting Appointments Today</label>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Room Number</label>
+                  <input type="text" class="form-control" id="schedRoom" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Slot Duration (Minutes)</label>
+                  <input type="number" class="form-control" id="schedDuration" min="5" max="60" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Start Time</label>
+                  <input type="time" class="form-control" id="schedStart" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">End Time</label>
+                  <input type="time" class="form-control" id="schedEnd" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-semibold">Available Days</label>
+                  <input type="text" class="form-control" id="schedDays" placeholder="Mon,Tue,Wed,Thu,Fri,Sat" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary mt-3 fw-semibold">Update Schedule</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN PORTAL ==================== -->
+    <section id="adminPortal" class="d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2 no-print">
+        <div>
+          <h3 class="fw-bold mb-0">Hospital Admin Command Center</h3>
+          <div class="text-muted small"><span class="live-dot me-1"></span>Live hospital-wide queue headcount, user management, reports &amp; Firebase logs</div>
+        </div>
+        <ul class="nav nav-pills" id="adminNavTabs">
+          <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#adminQueueTab">
+              <i class="bi bi-people-fill me-1"></i>Live Queue Tracker
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#adminApptsTab">
+              <i class="bi bi-calendar2-week me-1"></i>Appointments &amp; Emergency
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#adminStaffTab">
+              <i class="bi bi-person-gear me-1"></i>Admins, Doctors &amp; Patients
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#adminReportsTab">
+              <i class="bi bi-file-earmark-bar-graph me-1"></i>Reports
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#adminFirebaseTab">
+              <i class="bi bi-fire me-1"></i>Firebase Notifications
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-content">
+        <!-- Admin Live Queue Tracker -->
+        <div class="tab-pane fade show active" id="adminQueueTab">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-2">
+              <label class="small fw-semibold">Queue Date:</label>
+              <input type="date" class="form-control form-control-sm" id="adminQueueDate" style="width: 160px;" />
+            </div>
+            <button class="btn btn-sm btn-outline-primary" id="refreshAdminQueueBtn">
+              <i class="bi bi-arrow-clockwise me-1"></i>Refresh Live Headcount
+            </button>
+          </div>
+
+          <div class="row g-3 mb-4" id="adminQueueKpis"></div>
+
+          <div class="card-elevated p-3 p-md-4 mb-4">
+            <h5 class="fw-bold mb-3">Doctor-Wise Live Queue Headcount</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Doctor</th>
+                    <th>Department &amp; Room</th>
+                    <th>Current Token</th>
+                    <th>People in Queue</th>
+                    <th>Waiting</th>
+                    <th>Emergency</th>
+                    <th>Completed</th>
+                    <th>Avg Consult</th>
+                    <th>Clearance ETA</th>
+                    <th class="text-end">Details</th>
+                  </tr>
+                </thead>
+                <tbody id="adminDoctorQueueSummaryBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="adminExpandedDoctorQueues" class="row g-3"></div>
+        </div>
+
+        <!-- Admin Appointments & Emergency + Separate Patient List Per Doctor -->
+        <div class="tab-pane fade" id="adminApptsTab">
+          <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+              <div class="card-elevated p-3 p-md-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <h5 class="fw-bold mb-0">All Hospital Appointments</h5>
+                  <div class="d-flex gap-2">
+                    <input type="date" class="form-control form-control-sm" id="adminApptFilterDate" />
+                    <select class="form-select form-select-sm" id="adminApptFilterStatus">
+                      <option value="">All Statuses</option>
+                      <option>Waiting</option>
+                      <option>Called</option>
+                      <option>In Consultation</option>
+                      <option>Completed</option>
+                      <option>Cancelled</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-sm table-hover align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Token</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date / Slot</th>
+                        <th>Pos / Wait</th>
+                        <th>Status</th>
+                        <th class="text-end">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminAllApptsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="card-elevated p-3 p-md-4">
+                <h5 class="fw-bold text-danger mb-3"><i class="bi bi-heart-pulse me-1"></i>Admin Emergency Dispatch</h5>
+                <form id="adminEmergencyForm">
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold">Assign Doctor *</label>
+                    <select class="form-select form-select-sm" id="admEmgDoctorId" required></select>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold">Registered Patient (or leave blank for Walk-in)</label>
+                    <select class="form-select form-select-sm" id="admEmgPatientId">
+                      <option value="">-- Walk-in Patient --</option>
+                    </select>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold">Walk-in Name</label>
+                    <input type="text" class="form-control form-control-sm" id="admEmgWalkinName" />
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold">Walk-in Phone</label>
+                    <input type="text" class="form-control form-control-sm" id="admEmgWalkinPhone" />
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold">Priority *</label>
+                    <select class="form-select form-select-sm" id="admEmgPriority" required>
+                      <option value="1">1 - Critical</option>
+                      <option value="2">2 - Urgent</option>
+                      <option value="3">3 - High</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold">Clinical Notes *</label>
+                    <textarea class="form-control form-control-sm" id="admEmgNotes" rows="2" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-danger btn-sm w-100 fw-semibold">
+                    Prioritize Emergency Case
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Separate Patient List Per Doctor -->
+          <div class="card-elevated p-3 p-md-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+              <h5 class="fw-bold mb-0"><i class="bi bi-person-lines-fill me-2 text-primary"></i>Separate Patient List Per Doctor</h5>
+              <span class="small text-muted">Grouped by doctor for selected date</span>
+            </div>
+            <div id="adminSeparateDoctorPatients" class="row g-3"></div>
+          </div>
+        </div>
+
+        <!-- Admin Staff, Admins, Doctors & Create Patient -->
+        <div class="tab-pane fade" id="adminStaffTab">
+          <div id="adminRolePermissionBanner" class="alert alert-info small py-2 mb-3 d-none"></div>
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <!-- Add Another Admin (Hospital Administrator Only) -->
+              <div class="card-elevated p-3 p-md-4 mb-4" id="adminAddAdminCard">
+                <h5 class="fw-bold mb-3"><i class="bi bi-shield-plus me-1 text-primary"></i>Add Another Admin (Hospital Administrator Only)</h5>
+                <form id="adminAddAdminForm">
+                  <div class="row g-2">
+                    <div class="col-md-6">
+                      <input type="text" class="form-control form-control-sm" id="newAdmName" placeholder="Admin Full Name *" required />
+                    </div>
+                    <div class="col-md-6">
+                      <input type="text" class="form-control form-control-sm" id="newAdmPhone" placeholder="Phone (for OTP)" />
+                    </div>
+                    <div class="col-md-6">
+                      <input type="email" class="form-control form-control-sm" id="newAdmEmail" placeholder="Admin Email *" required />
+                    </div>
+                    <div class="col-md-6">
+                      <input type="password" class="form-control form-control-sm" id="newAdmPass" placeholder="Password (min 6) *" minlength="6" required />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-dark btn-sm mt-2 fw-semibold">Create Admin Account</button>
+                </form>
+              </div>
+
+              <!-- Admin Create Patient (Same patient registration fields) -->
+              <div class="card-elevated p-3 p-md-4 mb-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-person-plus-fill me-1 text-success"></i>Create Patient</h5>
+                <form id="adminCreatePatientForm">
+                  <div class="row g-2">
+                    <div class="col-md-6">
+                      <input type="text" class="form-control form-control-sm" id="admPatName" placeholder="Full Name *" required />
+                    </div>
+                    <div class="col-md-6">
+                      <input type="text" class="form-control form-control-sm" id="admPatPhone" placeholder="Phone" />
+                    </div>
+                    <div class="col-md-6">
+                      <input type="email" class="form-control form-control-sm" id="admPatEmail" placeholder="Email *" required />
+                    </div>
+                    <div class="col-md-6">
+                      <input type="password" class="form-control form-control-sm" id="admPatPassword" placeholder="Password (min 6) *" minlength="6" required />
+                    </div>
+                    <div class="col-md-4">
+                      <input type="number" class="form-control form-control-sm" id="admPatAge" placeholder="Age" min="0" max="120" />
+                    </div>
+                    <div class="col-md-4">
+                      <select class="form-select form-select-sm" id="admPatGender">
+                        <option value="">Gender</option>
+                        <option>Male</option><option>Female</option><option>Other</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <select class="form-select form-select-sm" id="admPatBlood">
+                        <option value="">Blood Group</option>
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>O+</option><option>O-</option>
+                        <option>AB+</option><option>AB-</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <input type="text" class="form-control form-control-sm" id="admPatEmergencyContact" placeholder="Emergency Contact" />
+                    </div>
+                    <div class="col-md-6">
+                      <input type="text" class="form-control form-control-sm" id="admPatAddress" placeholder="Address" />
+                    </div>
+                    <div class="col-12">
+                      <input type="text" class="form-control form-control-sm" id="admPatNotes" placeholder="Medical Notes / Allergies" />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-success btn-sm mt-2 fw-semibold">Register Patient</button>
+                </form>
+              </div>
+
+              <!-- Add Department & Add Doctor -->
+              <div class="card-elevated p-3 p-md-4 mb-4">
+                <h5 class="fw-bold mb-3">Add Department</h5>
+                <form id="adminAddDeptForm">
+                  <div class="row g-2">
+                    <div class="col-8 mb-2">
+                      <input type="text" class="form-control form-control-sm" id="newDeptName" placeholder="Department Name (e.g., Neurology)" required />
+                    </div>
+                    <div class="col-4 mb-2">
+                      <input type="text" class="form-control form-control-sm" id="newDeptCode" placeholder="Code (NEUR)" required />
+                    </div>
+                    <div class="col-12 mb-2">
+                      <input type="text" class="form-control form-control-sm" id="newDeptFloor" placeholder="Floor (e.g., 3rd Floor)" />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-outline-primary btn-sm fw-semibold">Create Department</button>
+                </form>
+              </div>
+
+              <div class="card-elevated p-3 p-md-4">
+                <h5 class="fw-bold mb-3">Add Doctor</h5>
+                <form id="adminAddDoctorForm">
+                  <div class="row g-2">
+                    <div class="col-md-6">
+                      <input type="text" class="form-control form-control-sm" id="newDocName" placeholder="Dr. Full Name *" required />
+                    </div>
+                    <div class="col-md-6">
+                      <input type="email" class="form-control form-control-sm" id="newDocEmail" placeholder="Email *" required />
+                    </div>
+                    <div class="col-md-6">
+                      <input type="password" class="form-control form-control-sm" id="newDocPass" placeholder="Password *" required />
+                    </div>
+                    <div class="col-md-6">
+                      <select class="form-select form-select-sm" id="newDocDept" required></select>
+                    </div>
+                    <div class="col-md-6">
+                      <input type="text" class="form-control form-control-sm" id="newDocSpec" placeholder="Specialization *" required />
+                    </div>
+                    <div class="col-md-6">
+                      <input type="text" class="form-control form-control-sm" id="newDocRoom" placeholder="Room (e.g., OPD-301)" />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small mb-0 text-muted">Upload Doctor Image</label>
+                      <input type="file" class="form-control form-control-sm" id="newDocImageFile" accept="image/*" />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small mb-0 text-muted">Or Photo URL</label>
+                      <input type="text" class="form-control form-control-sm" id="newDocImage" placeholder="/image/doc-1.jpg" />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm mt-2 fw-semibold">Add Doctor</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="card-elevated p-3 p-md-4 mb-4">
+                <h5 class="fw-bold mb-3">Hospital Administrators</h5>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Authenticator Setup Key</th>
+                        <th>Status</th>
+                        <th class="text-end">Manage</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminAdminsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card-elevated p-3 p-md-4 mb-4">
+                <h5 class="fw-bold mb-3">Registered Doctors (Manage Emails &amp; Authenticator)</h5>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Photo</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department &amp; Room</th>
+                        <th>Authenticator Key</th>
+                        <th>Status</th>
+                        <th class="text-end">Manage</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminDoctorsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card-elevated p-3 p-md-4">
+                <h5 class="fw-bold mb-3">Registered Patients</h5>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Name</th>
+                        <th>Phone / Email</th>
+                        <th>Age / Gender / Blood</th>
+                        <th>Total Visits</th>
+                        <th class="text-end">Manage</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminPatientsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Reports (Department, Doctor, From Date to To Date + CSV Download) -->
+        <div class="tab-pane fade" id="adminReportsTab">
+          <div class="card-elevated p-3 p-md-4 mb-3 no-print">
+            <div class="row g-2 align-items-end">
+              <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">From Date</label>
+                <input type="date" class="form-control form-control-sm" id="reportFromDate" />
+              </div>
+              <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">To Date</label>
+                <input type="date" class="form-control form-control-sm" id="reportToDate" />
+              </div>
+              <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">Department</label>
+                <select class="form-select form-select-sm" id="reportDeptFilter">
+                  <option value="">All Departments</option>
+                </select>
+              </div>
+              <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">Doctor</label>
+                <select class="form-select form-select-sm" id="reportDoctorFilter">
+                  <option value="">All Doctors</option>
+                </select>
+              </div>
+              <div class="col-md-4 d-flex flex-wrap gap-1 justify-content-md-end">
+                <button type="button" class="btn btn-sm btn-outline-primary report-preset-btn" data-preset="daily">Today</button>
+                <button type="button" class="btn btn-sm btn-outline-primary report-preset-btn" data-preset="weekly">7 Days</button>
+                <button type="button" class="btn btn-sm btn-outline-primary report-preset-btn" data-preset="monthly">30 Days</button>
+                <button class="btn btn-sm btn-success fw-semibold" id="exportReportCsvBtn">
+                  <i class="bi bi-download me-1"></i>Download CSV
+                </button>
+                <button class="btn btn-sm btn-outline-dark" onclick="window.print()">
+                  <i class="bi bi-printer me-1"></i>Print
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="adminReportSummaryCards" class="row g-3 mb-4"></div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="card-elevated p-3 p-md-4">
+                <h6 class="fw-bold mb-3">Department Performance</h6>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Department</th>
+                        <th>Total</th>
+                        <th>Completed</th>
+                        <th>Cancelled</th>
+                        <th>Emergency</th>
+                        <th>Avg Min</th>
+                      </tr>
+                    </thead>
+                    <tbody id="reportDeptBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card-elevated p-3 p-md-4">
+                <h6 class="fw-bold mb-3">Doctor Workload &amp; Consultation Speed</h6>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Total</th>
+                        <th>Completed</th>
+                        <th>Avg Min</th>
+                      </tr>
+                    </thead>
+                    <tbody id="reportDoctorBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-elevated p-3 p-md-4">
+            <h6 class="fw-bold mb-3">Filtered Appointment Records</h6>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Date</th>
+                    <th>Slot (12h)</th>
+                    <th>Token</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="reportAppointmentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Firebase Notifications Console -->
+        <div class="tab-pane fade" id="adminFirebaseTab">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="card-elevated p-3 p-md-4 mb-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-fire text-warning me-2"></i>Firebase Cloud Messaging Status</h5>
+                <div id="adminFirebaseStatusCard"></div>
+              </div>
+
+              <div class="card-elevated p-3 p-md-4">
+                <h5 class="fw-bold mb-3">Send Test Firebase Push</h5>
+                <form id="adminTestPushForm">
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold">Title</label>
+                    <input type="text" class="form-control form-control-sm" id="testPushTitle" value="Hospital Queue Alert" required />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold">Message</label>
+                    <textarea class="form-control form-control-sm" id="testPushBody" rows="2" required>Test Firebase push notification from QueueLess HMS Admin Console.</textarea>
+                  </div>
+                  <button type="submit" class="btn btn-warning btn-sm fw-semibold w-100">
+                    <i class="bi bi-send me-1"></i>Dispatch Firebase Notification
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="card-elevated p-3 p-md-4 mb-4">
+                <h5 class="fw-bold mb-3">Registered FCM Device Tokens</h5>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Device</th>
+                        <th>FCM Token</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminFcmTokensBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card-elevated p-3 p-md-4">
+                <h5 class="fw-bold mb-3">Firebase Notification Delivery Log</h5>
+                <div class="table-responsive" style="max-height: 360px;">
+                  <table class="table table-sm align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Recipient</th>
+                        <th>Type</th>
+                        <th>Message</th>
+                        <th>Firebase Status</th>
+                        <th>Time</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminFirebaseLogsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PATIENT FORGOT PASSWORD MODAL -->
+  <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold"><i class="bi bi-key me-2 text-primary"></i>Reset Patient Password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="forgotSendOtpForm" class="mb-3">
+            <label class="form-label small fw-semibold">Registered Patient Email</label>
+            <div class="input-group">
+              <input type="email" class="form-control" id="forgotEmailInput" required placeholder="patient@example.com" />
+              <button class="btn btn-outline-primary" type="submit">Send Reset OTP</button>
+            </div>
+          </form>
+          <div id="forgotOtpAlert" class="alert alert-info d-none small py-2"></div>
+          <form id="forgotResetForm" class="d-none">
+            <div class="mb-2">
+              <label class="form-label small fw-semibold">6-Digit OTP</label>
+              <input type="text" class="form-control" id="forgotOtpCode" maxlength="6" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">New Password (min 6 chars)</label>
+              <input type="password" class="form-control" id="forgotNewPassword" minlength="6" required />
+            </div>
+            <div id="forgotResetError" class="alert alert-danger d-none small py-2"></div>
+            <button type="submit" class="btn btn-primary w-100 fw-semibold">Reset Password</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANCEL APPOINTMENT CONFIRMATION MODAL -->
+  <div class="modal fade" id="cancelConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>Confirm Appointment Cancellation
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="fw-semibold fs-6 mb-2">Are you sure you want to cancel this appointment?</p>
+          <div class="alert alert-light border small mb-3" id="cancelApptSummary"></div>
+          <p class="text-muted small mb-2">
+            Cancelling will release your slot and immediately update queue positions and waiting times for remaining patients.
+          </p>
+          <div>
+            <label class="form-label small fw-semibold">Reason for Cancellation (Optional)</label>
+            <input type="text" class="form-control form-control-sm" id="cancelReasonInput" placeholder="e.g., Schedule change, feeling better..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">No, Keep Appointment</button>
+          <button type="button" class="btn btn-danger fw-semibold" id="confirmCancelApptBtn">
+            Yes, Cancel Appointment
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCTOR PRESCRIPTION & NEXT CONSULTATION MODAL -->
+  <div class="modal fade" id="doctorPrescriptionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-file-medical-fill me-2"></i>Consultation Prescription &amp; Follow-Up
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="doctorPrescriptionForm">
+          <div class="modal-body">
+            <div class="alert alert-light border small mb-3" id="presModalPatientSummary"></div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-7">
+                <label class="form-label small fw-semibold">Diagnosis / Clinical Assessment</label>
+                <input type="text" class="form-control form-control-sm" id="presDiagnosis" placeholder="e.g., Viral fever, Mild hypertension..." />
+              </div>
+              <div class="col-md-5">
+                <label class="form-label small fw-semibold">Next Consultation Date (Sends Patient Alert)</label>
+                <input type="date" class="form-control form-control-sm" id="presNextDate" />
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <label class="form-label small fw-bold mb-0">Prescribed Medicines (From Date to To Date)</label>
+              <button type="button" class="btn btn-sm btn-outline-primary" id="addMedicineRowBtn">
+                <i class="bi bi-plus-circle me-1"></i>Add Medicine
+              </button>
+            </div>
+            <div id="medicineRowsContainer" class="d-flex flex-column gap-2 mb-3"></div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Suggestions / Instructions to Follow</label>
+              <textarea class="form-control form-control-sm" id="presSuggestions" rows="2" placeholder="Diet, rest, precautions, tests to bring on next visit..."></textarea>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="presCompleteCheck" checked />
+              <label class="form-check-label small fw-semibold" for="presCompleteCheck">
+                Mark consultation as Completed and update patient queue
+              </label>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary fw-semibold">
+              <i class="bi bi-send-check me-1"></i>Save Prescription &amp; Notify Patient
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PATIENT VIEW PRESCRIPTION MODAL -->
+  <div class="modal fade" id="viewPrescriptionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title fw-bold"><i class="bi bi-file-earmark-medical me-2"></i>Digital Prescription</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="viewPrescriptionBody"></div>
+        <div class="modal-footer no-print">
+          <button type="button" class="btn btn-outline-dark btn-sm" onclick="window.print()">
+            <i class="bi bi-printer me-1"></i>Print Prescription
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN EDIT DOCTOR EMAIL & AUTHENTICATOR MODAL -->
+  <div class="modal fade" id="adminEditDoctorModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title fw-bold"><i class="bi bi-pencil-square me-2"></i>Manage Doctor Email &amp; Profile</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="adminEditDoctorForm">
+          <div class="modal-body">
+            <input type="hidden" id="editDocId" />
+            <div class="row g-2">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Doctor Name *</label>
+                <input type="text" class="form-control form-control-sm" id="editDocName" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Doctor Email *</label>
+                <input type="email" class="form-control form-control-sm" id="editDocEmail" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Phone</label>
+                <input type="text" class="form-control form-control-sm" id="editDocPhone" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Department *</label>
+                <select class="form-select form-select-sm" id="editDocDept" required></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Specialization *</label>
+                <input type="text" class="form-control form-control-sm" id="editDocSpec" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Room Number</label>
+                <input type="text" class="form-control form-control-sm" id="editDocRoom" />
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Doctor Image (Add / Update / Delete)</label>
+                <div class="d-flex align-items-center gap-3 p-2 border rounded bg-light mb-2">
+                  <img id="editDocPhotoPreview" src="/image/doc-default.svg" alt="Doctor Photo" class="doc-avatar-card" />
+                  <div class="flex-grow-1">
+                    <input type="file" class="form-control form-control-sm mb-1" id="editDocImageFile" accept="image/*" />
+                    <input type="text" class="form-control form-control-sm" id="editDocImage" placeholder="Or enter Photo URL (e.g., /image/doc-1.jpg)" />
+                  </div>
+                  <button type="button" class="btn btn-sm btn-outline-danger" id="deleteDocImageBtn" title="Delete Doctor Image">
+                    <i class="bi bi-trash me-1"></i>Delete Image
+                  </button>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Reset Password (Optional)</label>
+                <input type="password" class="form-control form-control-sm" id="editDocPass" minlength="6" placeholder="Leave blank to keep" />
+              </div>
+              <div class="col-md-6 d-flex align-items-end">
+                <div class="form-check form-switch mb-1">
+                  <input class="form-check-input" type="checkbox" id="editDocAvail" />
+                  <label class="form-check-label small fw-semibold" for="editDocAvail">Available</label>
+                </div>
+              </div>
+            </div>
+            <div class="border rounded p-2 bg-light mt-3 small" id="editDocTotpPreview"></div>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" id="editDocRegenTotp" />
+              <label class="form-check-label small" for="editDocRegenTotp">Regenerate Authenticator App Secret Key</label>
+            </div>
+            <div class="alert alert-danger d-none small py-2 mt-2" id="editDocError"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm fw-semibold">Save Doctor Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOSPITAL ADMINISTRATOR: EDIT ADMIN MODAL -->
+  <div class="modal fade" id="adminEditAdminModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title fw-bold"><i class="bi bi-shield-check me-2"></i>Update Admin Account</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="adminEditAdminForm">
+          <div class="modal-body">
+            <input type="hidden" id="editAdmId" />
+            <div class="row g-2">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Full Name *</label>
+                <input type="text" class="form-control form-control-sm" id="editAdmName" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Email *</label>
+                <input type="email" class="form-control form-control-sm" id="editAdmEmail" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Phone</label>
+                <input type="text" class="form-control form-control-sm" id="editAdmPhone" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Reset Password (Optional)</label>
+                <input type="password" class="form-control form-control-sm" id="editAdmPass" minlength="6" placeholder="Leave blank to keep" />
+              </div>
+            </div>
+            <div class="form-check form-switch mt-2">
+              <input class="form-check-input" type="checkbox" id="editAdmActive" />
+              <label class="form-check-label small fw-semibold" for="editAdmActive">Active</label>
+            </div>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" id="editAdmRegenTotp" />
+              <label class="form-check-label small" for="editAdmRegenTotp">Regenerate Authenticator App Secret Key</label>
+            </div>
+            <div class="alert alert-danger d-none small py-2 mt-2" id="editAdmError"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm fw-semibold">Save Admin Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN: EDIT PATIENT MODAL -->
+  <div class="modal fade" id="adminEditPatientModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title fw-bold"><i class="bi bi-person-gear me-2"></i>Update Patient Account</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="adminEditPatientForm">
+          <div class="modal-body">
+            <input type="hidden" id="editPatId" />
+            <div class="row g-2">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Full Name *</label>
+                <input type="text" class="form-control form-control-sm" id="editPatName" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Email *</label>
+                <input type="email" class="form-control form-control-sm" id="editPatEmail" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Phone</label>
+                <input type="text" class="form-control form-control-sm" id="editPatPhone" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Reset Password (Optional)</label>
+                <input type="password" class="form-control form-control-sm" id="editPatPass" minlength="6" placeholder="Leave blank to keep" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">Age</label>
+                <input type="number" class="form-control form-control-sm" id="editPatAge" min="0" max="120" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">Gender</label>
+                <select class="form-select form-select-sm" id="editPatGender">
+                  <option value="">Select</option>
+                  <option>Male</option><option>Female</option><option>Other</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">Blood Group</label>
+                <select class="form-select form-select-sm" id="editPatBlood">
+                  <option value="">Select</option>
+                  <option>A+</option><option>A-</option>
+                  <option>B+</option><option>B-</option>
+                  <option>O+</option><option>O-</option>
+                  <option>AB+</option><option>AB-</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Emergency Contact</label>
+                <input type="text" class="form-control form-control-sm" id="editPatEmergencyContact" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Address</label>
+                <input type="text" class="form-control form-control-sm" id="editPatAddress" />
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Medical Notes</label>
+                <input type="text" class="form-control form-control-sm" id="editPatNotes" />
+              </div>
+            </div>
+            <div class="alert alert-danger d-none small py-2 mt-2" id="editPatError"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-success btn-sm fw-semibold">Save Patient Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIREBASE NOTIFICATIONS OFFCANVAS DRAWER -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="notificationsDrawer">
+    <div class="offcanvas-header border-bottom">
+      <div>
+        <h5 class="offcanvas-title fw-bold mb-0">
+          <i class="bi bi-fire text-warning me-1"></i>Firebase Notifications
+        </h5>
+        <div class="small text-muted" id="drawerFirebaseModeText">Checking Firebase status...</div>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column p-0">
+      <div class="p-3 border-bottom bg-light d-flex flex-wrap gap-2 justify-content-between align-items-center">
+        <button class="btn btn-sm btn-outline-primary" id="enableBrowserPushBtn">
+          <i class="bi bi-bell me-1"></i>Enable Browser Push
+        </button>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-warning" id="sendSelfTestPushBtn">Test Push</button>
+          <button class="btn btn-sm btn-outline-secondary" id="markAllReadBtn">Mark All Read</button>
+        </div>
+      </div>
+      <div id="notificationsList" class="list-group list-group-flush overflow-auto flex-grow-1"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

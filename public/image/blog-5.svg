@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient></defs>
+    <rect width="400" height="240" fill="url(#g)"/>
+    <circle cx="330" cy="60" r="55" fill="rgba(255,255,255,0.14)"/>
+    <circle cx="80" cy="190" r="70" fill="rgba(255,255,255,0.1)"/>
+    <rect x="176" y="56" width="48" height="48" rx="12" fill="rgba(255,255,255,0.22)"/>
+    <rect x="196" y="66" width="8" height="28" rx="2" fill="#ffffff"/>
+    <rect x="186" y="76" width="28" height="8" rx="2" fill="#ffffff"/>
+    <text x="200" y="145" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="22" font-weight="bold">HEALTHY DIET</text>
+  </svg>
