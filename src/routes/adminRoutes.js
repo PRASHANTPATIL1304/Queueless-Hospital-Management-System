@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const express = require('express');
 const bcrypt = require('bcryptjs');
+const config = require('../config');
 const db = require('../db/database');
 const { requireAuth, requireRole, requireSuperAdmin } = require('../middleware/auth');
 const queueService = require('../services/queueService');
@@ -23,6 +24,10 @@ function saveDoctorImageDataUrl(dataUrl) {
   const buf = Buffer.from(match[2], 'base64');
   if (buf.length > 4 * 1024 * 1024) {
     throw new Error('Doctor image must be under 4 MB.');
+  }
+  if (config.isVercel) {
+    // Vercel serverless filesystem is read-only; persist validated data URL in SQLite
+    return dataUrl;
   }
   if (!fs.existsSync(uploadsDir)) {
     fs.mkdirSync(uploadsDir, { recursive: true });

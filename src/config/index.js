@@ -1,12 +1,18 @@
+const os = require('os');
 const path = require('path');
 require('dotenv').config();
 
+const isVercel = Boolean(process.env.VERCEL);
+
 module.exports = {
+  isVercel,
   port: Number(process.env.PORT) || 3000,
   jwtSecret: process.env.JWT_SECRET || 'queueless_hms_imcc_group97_secret_2026',
   dbPath: process.env.DB_PATH
     ? path.resolve(process.cwd(), process.env.DB_PATH)
-    : path.resolve(__dirname, '../../data/queueless_hms.db'),
+    : isVercel
+      ? path.join(os.tmpdir(), 'queueless_hms.db')
+      : path.resolve(__dirname, '../../data/queueless_hms.db'),
   firebase: {
     serviceAccountPath: process.env.FIREBASE_SERVICE_ACCOUNT_PATH || '',
     projectId: process.env.FIREBASE_PROJECT_ID || '',
